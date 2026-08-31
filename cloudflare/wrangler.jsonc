@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "athos-license-api",
+  "main": "./license-worker.mjs",
+  "compatibility_date": "2026-04-14",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "LICENSE_STORE",
+      "id": "312fe676d2e84e45a020d06346b27ac8"
+    }
+  ],
+  "vars": {
+    "PRODUCT_CODE": "athos-pdv",
+    "PRODUCT_NAME": "Athos PDV",
+    "ASAAS_API_URL": "https://api.asaas.com/v3",
+    "LICENSE_ADMIN_TOKEN": "adminathos"
+  }
+}

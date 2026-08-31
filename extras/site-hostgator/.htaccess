@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Canonicaliza URLs antigas com .html para versão limpa.
+RewriteCond %{THE_REQUEST} \s/+portal\.html(?:\?|\s) [NC]
+RewriteRule ^portal\.html$ /portal [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+admin\.html(?:\?|\s) [NC]
+RewriteRule ^admin\.html$ /admin [R=301,L]
+
+# Mapeia URLs limpas para os arquivos reais.
+RewriteRule ^portal/?$ /portal.html [L,QSA,NC]
+RewriteRule ^admin/?$ /admin.html [L,QSA,NC]

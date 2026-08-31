@@ -1,0 +1,166 @@
+{
+  "cardapio": {
+    "lanches": [
+      {
+        "id": 1,
+        "nome": "Big Master",
+        "preco": 15.99,
+        "combo": 27.99,
+        "promocao": "2 por 30"
+      },
+      {
+        "id": 2,
+        "nome": "Salad Master",
+        "preco": 9.99,
+        "combo": 21.99
+      },
+      {
+        "id": 3,
+        "nome": "Tasty Master",
+        "preco": 9.99,
+        "combo": 21.99
+      },
+      {
+        "id": 4,
+        "nome": "Master Queijo Bacon Duplo",
+        "preco": 15.99,
+        "combo": 27.99,
+        "promocao": "2 por 30"
+      },
+      {
+        "id": 5,
+        "nome": "Master Bacon Jr",
+        "preco": 9.99,
+        "combo": 21.99
+      },
+      {
+        "id": 6,
+        "nome": "Master Cheddar Bacon Duplo",
+        "preco": 15.99,
+        "combo": 27.99,
+        "promocao": "2 por 30"
+      },
+      {
+        "id": 7,
+        "nome": "Master Cheddar Jr",
+        "preco": 9.99,
+        "combo": 21.99
+      },
+      {
+        "id": 8,
+        "nome": "Master Chicken Jr",
+        "preco": 9.99,
+        "combo": 21.99
+      },
+      {
+        "id": 9,
+        "nome": "Master Rodeio Duplo",
+        "preco": 15.99,
+        "combo": 27.99,
+        "promocao": "2 por 30"
+      },
+      {
+        "id": 10,
+        "nome": "Master Rodeio Jr",
+        "preco": 9.99,
+        "combo": 21.99
+      },
+      {
+        "id": 11,
+        "nome": "Cheeseburguer Duplo",
+        "preco": 15.99,
+        "combo": 27.99,
+        "promocao": "2 por 30"
+      },
+      {
+        "id": 12,
+        "nome": "Cheeseburguer",
+        "preco": 15.99,
+        "combo": 27.99,
+        "promocao": "2 por 30"
+      }
+    ],
+    "porcoes": [
+      {
+        "nome": "Batata Média",
+        "preco": 6.0
+      },
+      {
+        "nome": "Batata Cone",
+        "descricao": "Cheddar + Bacon",
+        "preco": 15.0
+      },
+      {
+        "nome": "Batata Master Cheddar P",
+        "preco": 10.0
+      },
+      {
+        "nome": "Batata Master Cheddar M",
+        "preco": 20.0
+      },
+      {
+        "nome": "Batata Master Cheddar G",
+        "preco": 30.0
+      }
+    ],
+    "bebidas": [
+      {
+        "nome": "Refrigerante",
+        "tamanho": "200ml",
+        "preco": 4.0
+      },
+      {
+        "nome": "Refrigerante",
+        "tamanho": "350ml",
+        "preco": 6.0
+      },
+      {
+        "nome": "Refrigerante",
+        "tamanho": "1L",
+        "preco": 12.0
+      },
+      {
+        "nome": "Coca-Cola",
+        "tamanho": "2L",
+        "preco": 18.0
+      },
+      {
+        "nome": "Guaraná",
+        "tamanho": "2L",
+        "preco": 16.0
+      },
+      {
+        "nome": "Suco",
+        "tamanho": "400ml",
+        "preco": 5.0
+      }
+    ],
+    "regras": {
+      "combo": "Valor do lanche + R$ 12,00",
+      "combo_inclui": [
+        "Lanche",
+        "Refrigerante",
+        "Batata"
+      ],
+      "precos_lanches": {
+        "tasty_salad_e_jr": 9.99,
+        "demais": 15.99
+      },
+      "promocoes": [
+        {
+          "nome": "2 por 30",
+          "descricao": "Dois lanches selecionados por R$ 30,00"
+        }
+      ]
+    },
+    "delivery": {
+      "plataformas": [
+        "iFood",
+        "99Food",
+        "Keeta",
+        "Instagram"
+      ],
+      "endereco": "Rua Independência 17 Casa 2, Jardim São Francisco"
+    }
+  }
+}

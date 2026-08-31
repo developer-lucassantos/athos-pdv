@@ -1,0 +1,8 @@
+{
+  "appId": "br.com.athos.motoboy",
+  "appName": "Athos Motoboy",
+  "webDir": "dist/motoboy-app",
+  "server": {
+    "androidScheme": "https"
+  }
+}

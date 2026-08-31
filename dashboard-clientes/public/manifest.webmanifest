@@ -1,0 +1,23 @@
+{
+  "name": "Dashboard Clientes Athos",
+  "short_name": "Athos Admin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f2f7",
+  "theme_color": "#8c52ff",
+  "lang": "pt-BR",
+  "description": "Painel administrativo mobile para ativar, bloquear e acompanhar licenças do Athos.",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

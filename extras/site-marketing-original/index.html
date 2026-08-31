@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/src/assets/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO Primary Meta Tags -->
+  <title>Athos Soluções Digitais | PDV, Delivery e Gestão Inteligente</title>
+  <meta name="title" content="Athos Soluções Digitais | PDV, Delivery e Gestão Inteligente">
+  <meta name="description" content="A solução definitiva para o seu negócio: PDV Moderno, Gestão Financeira, Automação de WhatsApp e Pedidos Online. Teste grátis por 30 dias!">
+  <meta name="keywords" content="sistema pdv, automação delivery, gestão de restaurante, sistema pizzaria, software comercial, athos sistemas">
+  <meta name="author" content="Athos Sistemas Digitais">
+  <link rel="canonical" href="https://athos.digital/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://athos.digital/">
+  <meta property="og:title" content="Athos Soluções Digitais | PDV e Gestão Inteligente">
+  <meta property="og:description" content="Aumente suas vendas com o PDV Athos. Automação para delivery, WhatsApp e gestão financeira completa.">
+  <meta property="og:image" content="https://athos.digital/src/assets/logo.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://athos.digital/">
+  <meta property="twitter:title" content="Athos Soluções Digitais | PDV e Gestão Inteligente">
+  <meta property="twitter:description" content="A solução definitiva para o seu negócio: PDV Moderno e Gestão Financeira.">
+  <meta property="twitter:image" content="https://athos.digital/src/assets/logo.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Athos Sistemas Digitais",
+      "operatingSystem": "Windows, Web, Mobile",
+      "applicationCategory": "BusinessApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "99.00",
+        "priceCurrency": "BRL"
+      },
+      "description": "Sistema de PDV e gestão inteligente para restaurantes e delivery. Integração com WhatsApp e automação comercial.",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "500"
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <img src="src/assets/logo.png" alt="Logo Athos Soluções Digitais - Sistema de Gestão e PDV">
+        </div>
+        <button class="menu-toggle" aria-label="Abrir menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links">
+          <a href="#solucoes">Soluções</a>
+          <a href="#financeiro">Financeiro</a>
+          <a href="#planos">Planos</a>
+          <a href="#contato" class="btn btn-primary btn-scroll">Começar Agora</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-content">
+        <h1>Revolucione sua Gestão<br>Digital com <span>Athos</span></h1>
+        <p>O sistema mais completo para PDV, delivery e automação comercial. Controle seu negócio de qualquer lugar com
+          tecnologia de ponta.</p>
+        <div class="hero-btns">
+          <a href="#solucoes" class="btn btn-secondary">Ver Funcionalidades</a>
+        </div>
+      </div>
+      <div id="contato" class="hero-form">
+        <h2 class="form-title">Comece seu teste Gratís de 30 dias ainda Hoje</h2>
+        <p class="form-subtitle">Não é necessário incluir dados do cartão de crédito</p>
+        <form id="contact-form">
+          <div class="form-group">
+            <input type="text" id="name" name="nome" placeholder="Seu nome *" required>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" name="email" placeholder="Seu email pessoal *" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" name="whatsapp" placeholder="Seu WhatsApp *" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="delivery" name="delivery" placeholder="Nome do seu delivery *" required>
+          </div>
+
+          <div class="form-radio-group">
+            <label>Quantidade de pedidos por dia *</label>
+            <div class="radio-options">
+              <label><input type="radio" name="pedidos" value="Menos de 10" required> Menos de 10</label>
+              <label><input type="radio" name="pedidos" value="Mais de 10"> Mais de 10</label>
+            </div>
+          </div>
+
+          <div class="form-radio-group">
+            <label>Já tem computador ou notebook? *</label>
+            <div class="radio-options">
+              <label><input type="radio" name="computador" value="Sim" required> Sim</label>
+              <label><input type="radio" name="computador" value="Não"> Não</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="faturamento">Qual seu faturamento mensal? *</label>
+            <select id="faturamento" name="faturamento" required>
+              <option value="" disabled selected>Selecione uma opção</option>
+              <option value="Até R$ 5.000">Até R$ 5.000</option>
+              <option value="R$ 5.000 - R$ 20.000">R$ 5.000 - R$ 20.000</option>
+              <option value="R$ 20.000 - R$ 50.000">R$ 20.000 - R$ 50.000</option>
+              <option value="Acima de R$ 50.000">Acima de R$ 50.000</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-form" style="width: 100%; margin-top: 1rem;">Testar grátis por 30
+            dias</button>
+          <p class="form-footer">*válido somente para novas contratações</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid text-center">
+          <div class="stat-item">
+            <h3>+500</h3>
+            <p>Empresas Atendidas</p>
+          </div>
+          <div class="stat-item">
+            <h3>+1M</h3>
+            <p>Pedidos Processados</p>
+          </div>
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Suporte Técnico</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes" class="section-padding container">
+      <div class="feature-row">
+        <div class="feature-text">
+          <h2>PDV Moderno e Intuitivo</h2>
+          <p>Agilidade no fechamento de contas e suporte para impressoras térmicas. Interface otimizada para toque e
+            teclado.</p>
+          <ul style="margin-top: 1.5rem;">
+            <li>✓ Venda com poucos cliques</li>
+            <li>✓ Controle de estoque em tempo real</li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <img src="src/assets/pdv_real.png" alt="Sistema PDV Athos - Interface de Vendas Ágil e Moderna">
+        </div>
+      </div>
+
+      <div id="financeiro" class="feature-row reverse">
+        <div class="feature-text">
+          <h2>Relatórios Analíticos Detalhados</h2>
+          <p>Acompanhe seu faturamento diário, ticket médio e meios de pagamento em tempo real. Tome decisões baseadas
+            em dados concretos.</p>
+          <ul style="margin-top: 1.5rem;">
+            <li>✓ Gráficos de faturamento por período</li>
+            <li>✓ Análise de vendas por tipo e horário de pico</li>
+            <li>✓ Exportação de dados para contabilidade</li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <img src="/src/assets/relatorios_real.png" alt="Interface de Relatórios Financeiros e Dashboards Athos">
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-text">
+          <h2>Gestão Simplificada de Produtos</h2>
+          <p>Cadastre itens, gerencie categorias e controle opcionais com facilidade. Sincronização automática entre o
+            PDV e o Delivery.</p>
+          <ul style="margin-top: 1.5rem;">
+            <li>✓ Cadastro rápido de pizzas e bebidas</li>
+            <li>✓ Gestão de preços por tamanho</li>
+            <li>✓ Controle de estoque e arquivamento</li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <img src="/src/assets/produtos_real.png" alt="Gestão de Produtos e Estoque no Sistema Athos">
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div class="feature-text">
+          <h2>Acompanhamento de Pedidos em Tempo Real</h2>
+          <p>Fila de produção organizada e direta. Monitore pedidos em preparo, prontos e em rota de entrega sem
+            complicações.</p>
+          <ul style="margin-top: 1.5rem;">
+            <li>✓ Divisão clara por status (Preparo, Pronto, Rota)</li>
+            <li>✓ Sincronização instantânea com a cozinha</li>
+            <li>✓ Melhor controle logístico para o seu delivery</li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <img src="/src/assets/pedidos_real.png" alt="Acompanhamento de Pedidos e Delivery Athos em Tempo Real">
+        </div>
+      </div>
+    </section>
+
+    <section style="background-color: var(--bg-alt);" class="section-padding">
+      <div class="container text-center">
+        <h2 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">Mais Segurança no Controle de
+          Licenças</h2>
+        <p style="max-width: 700px; margin: 0 auto 3rem;">Para revendedores e grandes redes, a Athos oferece um painel
+          administrativo exclusivo para gestão de licenças e acesso.</p>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+          <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+            <h4 style="margin-bottom: 1rem; color: var(--primary);">Treinamento Completo</h4>
+            <p>Aprenda a extrair o máximo do seu sistema com nosso suporte dedicado e treinamentos especializados.</p>
+          </div>
+          <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+            <h4 style="margin-bottom: 1rem; color: var(--primary);">Automação WhatsApp</h4>
+            <p>Envie mensagens instantâneas no WhatsApp do cliente com a comanda de forma automática.</p>
+          </div>
+          <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+            <h4 style="margin-bottom: 1rem; color: var(--primary);">Cloud Sync</h4>
+            <p>Seus dados seguros na nuvem com backup automático.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" class="section-padding container text-center">
+      <h2 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 3rem;">Planos que cabem no seu bolso</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; max-width: 900px; margin: 0 auto;">
+        <div style="border: 2px solid #eee; padding: 3rem; border-radius: 20px;">
+          <h3>Plano Essencial</h3>
+          <div style="font-size: 3rem; font-weight: 700; margin: 1.5rem 0;">R$ 99<span
+              style="font-size: 1.2rem;">/mês</span></div>
+          <ul style="text-align: left; margin-bottom: 2rem;">
+            <li>✓ PDV Completo</li>
+            <li>✓ Um mês de teste Grátis</li>
+            <li>✓ Suporte via Chat</li>
+          </ul>
+          <a href="#contato" class="btn btn-primary btn-scroll" style="width: 100%;">Assinar Agora</a>
+        </div>
+        <div style="border: 2px solid var(--primary); padding: 3rem; border-radius: 20px; position: relative;">
+          <span
+            style="position: absolute; top: -15px; right: 20px; background: var(--secondary); padding: 5px 15px; border-radius: 50px; font-weight: 600; font-size: 0.8rem;">MAIS
+            POPULAR</span>
+          <h3>Plano Pro</h3>
+          <div style="font-size: 3rem; font-weight: 700; margin: 1.5rem 0;">R$ 149<span
+              style="font-size: 1.2rem;">/mês</span></div>
+          <ul style="text-align: left; margin-bottom: 2rem;">
+            <li>✓ Tudo do Essencial</li>
+            <li>✓ Suporte remoto 24horas</li>
+            <li>✓ Automação WhatsApp</li>
+            <li>✓ Suporte Prioritário</li>
+          </ul>
+          <a href="#contato" class="btn btn-primary btn-scroll" style="width: 100%;">Assinar Agora</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="/src/assets/logo.png" alt="Logo Athos Rodapé" style="height: 35px; margin-bottom: 1.5rem;">
+          <p>Transformando negócios através da tecnologia digital e automação eficiente.</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 1.5rem;">Links</h4>
+          <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><a href="#solucoes">Soluções</a></li>
+            <li><a href="#financeiro">Financeiro</a></li>
+            <li><a href="#planos">Planos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 1.5rem;">Redes Sociais</h4>
+          <div style="display: flex; gap: 1rem;">
+            <a href="https://instagram.com/athos_sistemasbr" target="_blank">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Athos Soluções Digitais. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="success-popup" class="success-overlay">
+    <div class="success-content">
+      <h3>Recebemos seu contato!</h3>
+      <p>Um representante da nossa equipe entrará em contato em breve para realizar seu treinamento e liberar seu
+        acesso.</p>
+      <button class="btn btn-primary" id="close-popup">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/5511988373926" class="whatsapp-float" target="_blank" aria-label="Contato via WhatsApp">
+    <div class="whatsapp-tooltip">Entre em contato no WhatsApp!</div>
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.396.015 12.03c0 2.12.553 4.189 1.602 6.012L0 24l6.117-1.605a11.782 11.782 0 005.925 1.588h.005c6.635 0 12.032-5.396 12.035-12.03.003-3.214-1.25-6.234-3.53-8.514" />
+    </svg>
+  </a>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

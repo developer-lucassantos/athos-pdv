@@ -1,0 +1,9 @@
+{
+  "variantName": "default",
+  "motoboyFeesOnly": false,
+  "lockMotoboyCalculationMode": false,
+  "catalogPreset": "default",
+  "forceCatalogReplace": false,
+  "forceSeedDbReplace": false,
+  "seedCatalogOnEmpty": false
+}

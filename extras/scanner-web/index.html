@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Leitor Athos</title>
+  <script src="./zxing-browser.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --athos-blue: #0f5798;
+      --athos-blue-strong: #0b4380;
+      --athos-purple: #7c4dff;
+      --text: #142033;
+      --muted: #667085;
+      --line: #d8e2ef;
+      --bg: #eff5ff;
+      --card: #ffffff;
+      --success: #0f8a4b;
+      --danger: #b42318;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124, 77, 255, 0.18), transparent 32rem),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .shell {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+    }
+
+    .hero {
+      border-radius: 28px;
+      padding: 28px 22px;
+      color: white;
+      background: linear-gradient(135deg, var(--athos-blue-strong), #1592f3 65%, var(--athos-purple));
+      box-shadow: 0 22px 48px rgba(15, 87, 152, 0.28);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(34px, 10vw, 54px);
+      line-height: 0.96;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      opacity: 0.9;
+    }
+
+    .card {
+      margin-top: 22px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: 0 18px 36px rgba(17, 24, 39, 0.08);
+    }
+
+    .scanner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #06111f;
+      aspect-ratio: 4 / 3;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .frame {
+      position: absolute;
+      inset: 18%;
+      border: 4px solid rgba(255, 255, 255, 0.86);
+      border-radius: 18px;
+      box-shadow: 0 0 0 999px rgba(1, 9, 20, 0.18);
+    }
+
+    .scanline {
+      position: absolute;
+      left: 13%;
+      right: 13%;
+      top: 50%;
+      height: 3px;
+      border-radius: 999px;
+      background: #54ff9a;
+      box-shadow: 0 0 18px rgba(84, 255, 154, 0.75);
+      animation: scan 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes scan {
+      from { transform: translateY(-84px); }
+      to { transform: translateY(84px); }
+    }
+
+    .actions {
+      display: none;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .actions.show {
+      display: grid;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .primary {
+      color: white;
+      background: linear-gradient(135deg, #1d8ff0, #794df4);
+    }
+
+    .status {
+      display: none;
+      margin-top: 14px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .status.show { display: block; }
+    .status.info { background: #eff6ff; color: var(--athos-blue-strong); }
+    .status.success { background: #ecfdf3; color: var(--success); }
+    .status.error { background: #fff1f0; color: var(--danger); }
+
+    .hint {
+      margin: 14px 4px 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 15px;
+    }
+
+    @media (max-width: 430px) {
+      .shell { padding-inline: 12px; }
+      .hero { padding: 24px 18px; }
+      .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">Athos Adega</span>
+      <h1>Bipe o código</h1>
+      <p>Use a câmera do celular. Quando o código for lido, o Athos volta sozinho para o cadastro do produto.</p>
+    </section>
+
+    <section class="card">
+      <div class="scanner">
+        <video id="video" muted playsinline></video>
+        <div class="frame"></div>
+        <div class="scanline"></div>
+      </div>
+
+      <div class="actions" id="fallbackActions">
+        <button class="primary" id="startButton" type="button">Ativar câmera</button>
+      </div>
+
+      <div id="status" class="status"></div>
+      <p class="hint">Dica: aproxime o código da área central e evite reflexo no rótulo. A leitura costuma ficar melhor com o celular na horizontal.</p>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const returnUrl = params.get('returnUrl') || '';
+    const video = document.getElementById('video');
+    const statusBox = document.getElementById('status');
+    const fallbackActions = document.getElementById('fallbackActions');
+    const startButton = document.getElementById('startButton');
+
+    let controls = null;
+    let reader = null;
+    let locked = false;
+    let audioContext = null;
+
+    function setStatus(type, message) {
+      statusBox.className = 'status show ' + type;
+      statusBox.textContent = message;
+    }
+
+    function getReader() {
+      if (!window.ZXingBrowser) {
+        throw new Error('Leitor não carregou. Verifique a internet e recarregue a página.');
+      }
+
+      if (!reader) {
+        reader = new ZXingBrowser.BrowserMultiFormatReader();
+      }
+
+      return reader;
+    }
+
+    function getAudioContext() {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!audioContext) audioContext = new AudioCtor();
+      return audioContext;
+    }
+
+    async function primeAudio() {
+      try {
+        const context = getAudioContext();
+        if (context && context.state === 'suspended') {
+          await context.resume();
+        }
+      } catch (error) {}
+    }
+
+    function playSuccessBeep() {
+      return new Promise(function(resolve) {
+        try {
+          const context = getAudioContext();
+          if (!context) {
+            resolve();
+            return;
+          }
+
+          if (context.state === 'suspended') {
+            context.resume().catch(function() {});
+          }
+
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.setValueAtTime(980, context.currentTime);
+          gain.gain.setValueAtTime(0.001, context.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.22, context.currentTime + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.14);
+          oscillator.connect(gain);
+          gain.connect(context.destination);
+          oscillator.start();
+          oscillator.stop(context.currentTime + 0.15);
+          oscillator.onended = resolve;
+          setTimeout(resolve, 190);
+        } catch (error) {
+          resolve();
+        }
+      });
+    }
+
+    function stopScanner() {
+      if (controls) {
+        try { controls.stop(); } catch (error) {}
+        controls = null;
+      }
+
+      if (video.srcObject) {
+        try {
+          video.srcObject.getTracks().forEach(function(track) { track.stop(); });
+        } catch (error) {}
+        video.srcObject = null;
+      }
+    }
+
+    async function redirectWithCode(code) {
+      const normalizedCode = String(code || '').trim();
+      if (!normalizedCode || locked) return;
+
+      locked = true;
+      stopScanner();
+      if (navigator.vibrate) navigator.vibrate(140);
+      setStatus('success', 'Código lido: ' + normalizedCode + '. Voltando para o Athos...');
+      await playSuccessBeep();
+
+      try {
+        const target = new URL(returnUrl);
+        target.searchParams.set('code', normalizedCode);
+        target.searchParams.set('scanner', 'https');
+        target.searchParams.set('scannerUrl', window.location.origin + window.location.pathname);
+        window.location.replace(target.toString());
+      } catch (error) {
+        locked = false;
+        setStatus('error', 'Não consegui voltar para o Athos. Reabra o QR Code e tente novamente.');
+      }
+    }
+
+    async function startScanner() {
+      if (!returnUrl) {
+        setStatus('error', 'Link de retorno não encontrado. Gere um novo QR Code no Athos.');
+        fallbackActions.classList.add('show');
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setStatus('error', 'Este navegador não liberou câmera ao vivo. Toque em ativar câmera ou abra pelo Safari/Chrome atualizado.');
+        fallbackActions.classList.add('show');
+        return;
+      }
+
+      try {
+        fallbackActions.classList.remove('show');
+        startButton.disabled = true;
+        startButton.textContent = 'Procurando código...';
+        setStatus('info', 'Abrindo câmera. Aponte para o código de barras.');
+        stopScanner();
+        const zxingReader = getReader();
+        controls = await zxingReader.decodeFromConstraints({
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          },
+          audio: false
+        }, video, function(result) {
+          if (result) redirectWithCode(result.getText());
+        });
+      } catch (error) {
+        setStatus('error', 'Não consegui abrir a câmera automaticamente. Toque em ativar câmera.');
+        fallbackActions.classList.add('show');
+      } finally {
+        startButton.disabled = false;
+        startButton.textContent = 'Ativar câmera';
+      }
+    }
+
+    document.addEventListener('pointerdown', primeAudio, { once: true });
+    startButton.addEventListener('click', async function() {
+      await primeAudio();
+      await startScanner();
+    });
+
+    if (!returnUrl) {
+      setStatus('error', 'QR Code incompleto. Gere um novo QR no Athos.');
+      fallbackActions.classList.add('show');
+    } else {
+      setStatus('info', 'Abrindo câmera automaticamente...');
+      setTimeout(startScanner, 250);
+    }
+
+    window.addEventListener('pageshow', function() {
+      if (!locked && returnUrl && !controls) {
+        setTimeout(startScanner, 250);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Bife Acebolado (Frango)",
+    "description": "Bife suculento grelhado com cebolas douradas. Acompanha arroz, feijão e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 30.0
+  },
+  {
+    "name": "Bife Acebolado (Carne)",
+    "description": "Bife suculento grelhado com cebolas douradas. Acompanha arroz, feijão e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 35.0
+  },
+  {
+    "name": "Bife à Milanesa (Frango)",
+    "description": "Filé ao ponto empanado. Acompanha arroz, feijão e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 28.0
+  },
+  {
+    "name": "Bife à Milanesa (Carne)",
+    "description": "Filé ao ponto empanado. Acompanha arroz, feijão e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 28.0
+  },
+  {
+    "name": "Bife a Cavalo (Frango)",
+    "description": "Bife grelhado com cebola e ovo frito de gema macia. Acompanha arroz, feijão e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 28.0
+  },
+  {
+    "name": "Bife a Cavalo (Carne)",
+    "description": "Bife grelhado com cebola e ovo frito de gema macia. Acompanha arroz, feijão e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 28.0
+  },
+  {
+    "name": "Parmegiana Tradicional (Frango)",
+    "description": "Filé empanado ao ponto, coberto com queijo derretido e molho artesanal. Acompanha arroz e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 28.0
+  },
+  {
+    "name": "Parmegiana Tradicional (Carne)",
+    "description": "Filé empanado ao ponto, coberto com queijo derretido e molho artesanal. Acompanha arroz e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 33.0
+  },
+  {
+    "name": "Parmegiana Suprema (Frango)",
+    "description": "Filé empanado com queijo derretido, molho branco cremoso de requeijão e pedacinhos de bacon crocante. Acompanha arroz e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 37.0
+  },
+  {
+    "name": "Parmegiana Suprema (Carne)",
+    "description": "Filé empanado com queijo derretido, molho branco cremoso de requeijão e pedacinhos de bacon crocante. Acompanha arroz e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 42.0
+  },
+  {
+    "name": "Iscas (Frango)",
+    "description": "Tirinhas suculentas e fritas ao ponto. Acompanha arroz, feijão e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 35.0
+  },
+  {
+    "name": "Iscas (Carne)",
+    "description": "Tirinhas suculentas e fritas ao ponto. Acompanha arroz, feijão e batata frita.",
+    "type": "lanche",
+    "size": "unico",
+    "price": 38.0
+  }
+]

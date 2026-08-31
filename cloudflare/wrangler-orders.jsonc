@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "athos-orders-api",
+  "main": "./orders-worker.mjs",
+  "compatibility_date": "2026-04-14",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "ORDERS_STORE",
+      "id": "312fe676d2e84e45a020d06346b27ac8"
+    }
+  ],
+  "vars": {
+    "ORDER_STORES_JSON": "[{\"storeId\":\"athos-loja-01\",\"tokens\":[\"athos-token-01\",\"athos-w2cb3\"],\"name\":\"Athos Loja 01\"},{\"storeId\":\"athos-tu8tz\",\"tokens\":[\"athos-tu8tz-token-local\"],\"name\":\"ATHOS-TU8TZ\"}]"
+  }
+}

@@ -1,0 +1,8 @@
+[build]
+  command = "npm run dashboard:build"
+  publish = "dashboard-clientes/dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

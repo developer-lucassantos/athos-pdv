@@ -1,0 +1,102 @@
+{
+  "name": "pizzaria-pdv",
+  "version": "1.1.0",
+  "description": "Sistema de Pedidos Athos - Electron + React + SQLite",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\"",
+    "dev:react": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "dashboard:dev": "vite --config dashboard-clientes/vite.config.js",
+    "dashboard:build": "vite build --config dashboard-clientes/vite.config.js",
+    "dashboard:preview": "vite preview --config dashboard-clientes/vite.config.js",
+    "motoboy:dev": "vite --config motoboy-app/vite.config.js --host 127.0.0.1 --port 5174",
+    "motoboy:build": "vite build --config motoboy-app/vite.config.js",
+    "motoboy:preview": "vite preview --config motoboy-app/vite.config.js --host 127.0.0.1 --port 4174",
+    "motoboy:android:add": "cap add android",
+    "motoboy:android:sync": "npm run motoboy:build && cap sync android",
+    "motoboy:android:open": "cap open android",
+    "license:server": "node server/license-server.mjs",
+    "orders:server": "node server/orders-server.mjs",
+    "generate:icon": "powershell -ExecutionPolicy Bypass -File ./scripts/generate-athos-icon.ps1",
+    "build": "npm run generate:icon && node ./scripts/prepare-runtime-assets.cjs && vite build && electron-builder",
+    "build:fees-only-client": "node ./scripts/build-fees-only-client.cjs",
+    "build:rica-parmegiana": "node ./scripts/build-rica-parmegiana.cjs",
+    "build:clone-sophia-force-db": "node ./scripts/build-clone-sophia-force-db.cjs",
+    "preview": "vite preview",
+    "seed": "node src/main/seed.js"
+  },
+  "keywords": [
+    "pdv",
+    "pizzaria",
+    "electron",
+    "react"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@capacitor/android": "^8.3.4",
+    "@capacitor/core": "^8.3.4",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "dotenv": "^17.4.2",
+    "electron-updater": "^6.3.9",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.8.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.0",
+    "recharts": "^3.8.1",
+    "sql.js": "^1.10.0",
+    "whatsapp-web.js": "^1.34.6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.3.4",
+    "@types/react": "^18.2.55",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "astral-regex": "^2.0.0",
+    "concurrently": "^8.2.2",
+    "electron": "^29.0.0",
+    "electron-builder": "^24.13.0",
+    "png-to-ico": "^3.0.1",
+    "rcedit": "^5.0.2",
+    "vite": "^5.1.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.athos.pedidos",
+    "productName": "Sistema de Pedidos Athos",
+    "afterPack": "./scripts/after-pack.cjs",
+    "directories": {
+      "output": "C:/Users/lsant/Desktop/PDV COM LICENSA"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://athossoftware.com.br/updates/athos-pdv"
+      }
+    ],
+    "asarUnpack": [
+      "build/**/*"
+    ],
+    "files": [
+      "build/**/*",
+      "dist/renderer/**/*",
+      "src/main/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "include": "build/installer.nsh"
+    }
+  }
+}
